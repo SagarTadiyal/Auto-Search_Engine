@@ -1,0 +1,20 @@
+{
+  "overview": "A fully functional search engine website where users can search through an auto-generated dataset and view dynamically rendered result cards. Supports pagination, sorting, and empty states.",
+  "features": [
+    "Real-time search input with query handling",
+    "Auto-generated result cards from backend dataset",
+    "Pagination controls with result count",
+    "Sorting by relevance and date",
+    "Responsive layout with branding",
+    "URL-based search state for bookmarkable results"
+  ],
+  "category": "productivity",
+  "tags": [
+    "search",
+    "dataset",
+    "react",
+    "full-text",
+    "pagination"
+  ],
+  "last_updated": "2026-04-08T15:48:37.489Z"
+}
