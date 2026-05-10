@@ -44,6 +44,7 @@ export function CategoryChips({
         const isActive = activeCategory === cat || activeQuery === cat;
         return (
           <button
+          
             type="button"
             key={cat}
             onClick={() => onSelect(cat)}

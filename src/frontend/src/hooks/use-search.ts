@@ -1,12 +1,7 @@
-import { createActor } from "@/backend";
-import { mockSearch } from "@/lib/backend-client";
-import type { SearchQuery, SearchResult } from "@/types/search";
-import { useActor } from "@caffeineai/core-infrastructure";
 import { useQuery } from "@tanstack/react-query";
+import type { SearchQuery, SearchResult } from "@/types/search";
 
 export function useSearch(query: SearchQuery, enabled = true) {
-  const { actor } = useActor(createActor);
-
   return useQuery<SearchResult>({
     queryKey: [
       "search",
@@ -16,11 +11,13 @@ export function useSearch(query: SearchQuery, enabled = true) {
       String(query.sortOrder),
     ],
     queryFn: async () => {
-      if (!actor) {
-        await new Promise((r) => setTimeout(r, 150)); // simulate network
-        return mockSearch(query);
-      }
-      return actor.search(query);
+      const response = await fetch("http://localhost:3000/search", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(query)
+      });
+      if (!response.ok) throw new Error("Search failed");
+      return response.json();
     },
     enabled: enabled,
     staleTime: 1000 * 30,

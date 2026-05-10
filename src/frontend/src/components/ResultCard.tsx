@@ -2,6 +2,7 @@ import { Badge } from "@/components/ui/badge";
 import { formatDate } from "@/lib/backend-client";
 import type { Item } from "@/types/search";
 import { motion } from "motion/react";
+import { Link } from "@tanstack/react-router";
 
 interface ResultCardProps {
   item: Item;
@@ -20,9 +21,11 @@ export function ResultCard({ item, index }: ResultCardProps) {
       data-ocid={`result-card-${item.id}`}
     >
       <header>
-        <h3 className="font-display text-sm font-semibold text-primary line-clamp-2 leading-snug hover:underline underline-offset-2 cursor-pointer">
-          {item.title}
-        </h3>
+        <Link to="/item/$itemId" params={{ itemId: item.id.toString() }} className="block">
+          <h3 className="font-display text-sm font-semibold text-primary line-clamp-2 leading-snug hover:underline underline-offset-2 cursor-pointer">
+            {item.title}
+          </h3>
+        </Link>
       </header>
 
       <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3 flex-1">

@@ -136,8 +136,8 @@ export default function SearchPage() {
   const { data, isFetching, isLoading } = useSearchQuery(
     {
       text: q,
-      page: BigInt(page),
-      pageSize: BigInt(PAGE_SIZE),
+      page: page,
+      pageSize: PAGE_SIZE,
       sortOrder,
     },
     true,

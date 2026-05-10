@@ -7,6 +7,7 @@ import {
 } from "@tanstack/react-router";
 import { ThemeProvider } from "next-themes";
 import SearchPage from "./pages/SearchPage";
+import ItemPage from "./pages/ItemPage";
 
 const rootRoute = createRootRoute({
   component: () => (
@@ -22,7 +23,13 @@ const indexRoute = createRoute({
   component: SearchPage,
 });
 
-const routeTree = rootRoute.addChildren([indexRoute]);
+const itemRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/item/$itemId",
+  component: ItemPage,
+});
+
+const routeTree = rootRoute.addChildren([indexRoute, itemRoute]);
 
 const router = createRouter({ routeTree });
 

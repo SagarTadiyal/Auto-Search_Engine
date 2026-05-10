@@ -103,14 +103,14 @@ export function Layout({ children, variant = "search" }: LayoutProps) {
             </span>
           </div>
           <p>
-            &copy; {new Date().getFullYear()}. Built with love using{" "}
+            &copy; {new Date().getFullYear()}. Team Mates=: Sagar,Mohit,Neha{" "}
             <a
               href={`https://caffeine.ai?utm_source=caffeine-footer&utm_medium=referral&utm_content=${encodeURIComponent(typeof window !== "undefined" ? window.location.hostname : "")}`}
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary hover:underline underline-offset-2"
             >
-              caffeine.ai
+      
             </a>
           </p>
         </div>
